@@ -1,0 +1,46 @@
+### Отримати всі валюти
+GET http://localhost:8080/api/currencies
+
+
+### Отримати валюту за id
+GET http://localhost:8080/api/currencies/1
+
+
+### Створити валюту
+POST http://localhost:8080/api/currencies
+Content-Type: application/json
+
+{
+  "code": "GBP",
+  "name": "Фунт стерлінгів"
+}
+
+
+### Оновити валюту
+PUT http://localhost:8080/api/currencies/1
+Content-Type: application/json
+
+{
+  "code": "USD",
+  "name": "Долар США"
+}
+
+
+### Видалити валюту
+DELETE http://localhost:8080/api/currencies/3
+
+
+### Історія курсів певної валюти
+GET http://localhost:8080/api/rates?code=USD
+
+
+### Історія курсів валюти за проміжок дат
+GET http://localhost:8080/api/rates?code=USD&from=2026-03-01&to=2026-03-10
+
+
+### Пагінація історії курсів певної валюти
+GET http://localhost:8080/api/rates?code=USD&page=0&size=2
+
+
+### Фільтрація + проміжок дат + пагінація
+GET http://localhost:8080/api/rates?code=USD&from=2026-03-01&to=2026-03-10&page=0&size=2

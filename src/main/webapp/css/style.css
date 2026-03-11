@@ -1,6 +1,6 @@
 
 :root {
-    --primary-color: #007AFF;
+    --primary-color: #3a749f;
     --bg-color: #F5F5F7;
     --card-bg: #FFFFFF;
     --text-main: #1D1D1F;
@@ -114,6 +114,8 @@ tr:last-child td {
     border-bottom: none;
 }
 
+
+
 .up { color: #34C759; font-weight: bold; }
 .down { color: #FF3B30; font-weight: bold; }
 .same { color: var(--text-muted); }
@@ -145,4 +147,22 @@ tr:last-child td {
 .top-nav {
     margin-bottom: 20px;
     font-size: 14px;
+}
+
+/* Кнопка переходу до динаміки курсу */
+.history-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #EEF5FF;
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.history-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
 }

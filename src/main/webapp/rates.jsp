@@ -4,7 +4,8 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <title>Курси валют</title>
+    <meta charset="UTF-8">
+    <title>Курси валют на сьогодні</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,68 +13,13 @@
 
     <div class="top-nav">
         <a href="index.html">← На головну</a> |
-        <a href="rates">👤 Увійти як Гість</a> |
-        <a href="rates?admin=true">⚙️ Увійти як Адмін</a>
+        <a href="rates"><strong>Курси на сьогодні</strong></a> |
+        <a href="history">Історія курсу</a> |
+        <a href="admin">Адмін-панель</a>
     </div>
 
     <h1>Курси валют на <c:out value="${currentDate}" /></h1>
 
-    <!-- ADMIN PANEL -->
-    <c:if test="${isAdmin}">
-        <div class="admin-panel">
-            <h3>Панель адміністратора</h3>
-
-            <!-- 1) Додати валюту -->
-            <h4>Додати валюту</h4>
-            <form action="rates" method="post" class="admin-form">
-                <input type="hidden" name="admin" value="true">
-                <input type="hidden" name="action" value="addCurrency">
-
-                <input type="text" name="code" placeholder="Код (PLN)" required>
-                <input type="text" name="name" placeholder="Назва валюти" required>
-                <button type="submit" class="btn">Додати валюту</button>
-            </form>
-
-            <!-- 2) Ввести/оновити курс на дату -->
-            <h4 style="margin-top: 16px;">Ввести курс на дату</h4>
-            <form action="rates" method="post" class="admin-form">
-                <input type="hidden" name="admin" value="true">
-                <input type="hidden" name="action" value="setRate">
-
-                <select name="code" required>
-                    <c:forEach var="c" items="${currencies}">
-                        <option value="${c.code}">
-                            <c:out value="${c.code}" /> — <c:out value="${c.name}" />
-                        </option>
-                    </c:forEach>
-                </select>
-
-                <input type="date" name="date" required>
-                <input type="number" step="0.01" name="value" placeholder="Курс" required>
-
-                <button type="submit" class="btn">Зберегти курс</button>
-            </form>
-
-            <!-- 3) Видалити валюту -->
-            <h4 style="margin-top: 16px;">Видалити валюту</h4>
-            <form action="rates" method="post" class="admin-form">
-                <input type="hidden" name="admin" value="true">
-                <input type="hidden" name="action" value="deleteCurrency">
-
-                <select name="code" required>
-                    <c:forEach var="c" items="${currencies}">
-                        <option value="${c.code}">
-                            <c:out value="${c.code}" /> — <c:out value="${c.name}" />
-                        </option>
-                    </c:forEach>
-                </select>
-
-                <button type="submit" class="btn">Видалити</button>
-            </form>
-        </div>
-    </c:if>
-
-    <!-- TABLE: TODAY RATES -->
     <table>
         <tr>
             <th>Код</th>
@@ -81,6 +27,7 @@
             <th>Курс</th>
             <th>Тренд</th>
             <th>Дата</th>
+            <th></th>
         </tr>
 
         <c:forEach var="r" items="${todayRates}">
@@ -104,13 +51,17 @@
                 </td>
 
                 <td><c:out value="${r.date}" /></td>
+                <td>
+                    <a class="history-btn" href="history?code=${r.currency.code}">
+                        Динаміка
+                    </a>  </td>
             </tr>
         </c:forEach>
     </table>
 
     <c:if test="${empty todayRates}">
         <p style="text-align: center; color: #86868b; margin-top: 20px;">
-            Дані про курси відсутні.
+            Дані про курси валют на сьогодні відсутні.
         </p>
     </c:if>
 
