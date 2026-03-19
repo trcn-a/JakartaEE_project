@@ -12,16 +12,32 @@ import jakarta.ws.rs.core.UriInfo;
 import java.net.URI;
 import java.util.List;
 
+/**
+ * REST resource for managing currencies.
+ * Provides CRUD operations.
+ */
 @Path("/currencies")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class CurrencyResource {
 
+
+    /**
+     * Returns all currencies.
+     *
+     * @return list of currencies
+     */
     @GET
     public List<Currency> getAll() {
         return InMemoryStorage.getCurrencies();
     }
 
+    /**
+     * Returns a currency by its ID.
+     *
+     * @param id currency ID
+     * @return 200 with currency or 404 if not found
+     */
     @GET
     @Path("/{id}")
     public Response getById(@PathParam("id") int id) {
@@ -36,6 +52,14 @@ public class CurrencyResource {
         return Response.ok(currency).build();
     }
 
+    /**
+     * Creates a new currency.
+     *
+     * @param currency currency data
+     * @param uriInfo  URI context for building resource location
+     * @return 201 Created with Location header,
+     *         or 409 if currency code already exists
+     */
     @POST
     public Response create(@Valid Currency currency, @Context UriInfo uriInfo) {
         if (InMemoryStorage.existsCurrencyCode(currency.getCode())) {
@@ -55,6 +79,16 @@ public class CurrencyResource {
                 .build();
     }
 
+
+    /**
+     * Updates an existing currency.
+     *
+     * @param id currency ID
+     * @param currency updated currency data
+     * @return 200 OK with updated currency,
+     *         404 if not found,
+     *         or 409 if code conflicts with another currency
+     */
     @PUT
     @Path("/{id}")
     public Response update(@PathParam("id") int id, @Valid Currency currency) {
@@ -78,6 +112,13 @@ public class CurrencyResource {
         return Response.ok(updated).build();
     }
 
+    /**
+     * Deletes a currency by ID.
+     *
+     * @param id currency ID
+     * @return 204 No Content if deleted,
+     *         or 404 if not found
+     */
     @DELETE
     @Path("/{id}")
     public Response delete(@PathParam("id") int id) {

@@ -19,17 +19,30 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Servlet for administrative operations with currencies and exchange rates.
+ */
 @WebServlet("/admin")
 public class AdminServlet extends HttpServlet {
 
     private Validator validator;
-
+    /**
+     * Initializes validator instance.
+     */
     @Override
     public void init() {
         ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
         validator = factory.getValidator();
     }
 
+    /**
+     * Displays the admin page with available currencies.
+     *
+     * @param req  HTTP request
+     * @param resp HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         List<Currency> currencies = InMemoryStorage.getCurrencies();
@@ -38,6 +51,14 @@ public class AdminServlet extends HttpServlet {
         req.getRequestDispatcher("admin.jsp").forward(req, resp);
     }
 
+    /**
+     * Handles admin form actions.
+     *
+     * @param req  HTTP request
+     * @param resp HTTP response
+     * @throws ServletException if servlet error occurs
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String action = req.getParameter("action");
@@ -71,6 +92,13 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect("admin");
     }
 
+    /**
+     * Adds a new currency.
+     *
+     * @param req  HTTP request
+     * @param resp HTTP response
+     * @throws IOException if redirect fails
+     */
     private void handleAddCurrency(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         String code = req.getParameter("code");
         String name = req.getParameter("name");
@@ -99,6 +127,13 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect("admin");
     }
 
+    /**
+     * Updates currency name.
+     *
+     * @param req  HTTP request
+     * @param resp HTTP response
+     * @throws IOException if redirect fails
+     */
     private void handleEditCurrency(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         String code = req.getParameter("code");
         String newName = req.getParameter("newName");
@@ -134,6 +169,14 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect("admin");
     }
 
+
+    /**
+     * Creates or updates exchange rate.
+     *
+     * @param req  HTTP request
+     * @param resp HTTP response
+     * @throws IOException if redirect fails
+     */
     private void handleSetRate(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         String code = req.getParameter("code");
         String dateStr = req.getParameter("date");
@@ -198,6 +241,14 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect("admin");
     }
 
+
+    /**
+     * Deletes a currency.
+     *
+     * @param req  HTTP request
+     * @param resp HTTP response
+     * @throws IOException if redirect fails
+     */
     private void handleDeleteCurrency(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         String code = req.getParameter("code");
 
@@ -220,6 +271,12 @@ public class AdminServlet extends HttpServlet {
         resp.sendRedirect("admin");
     }
 
+    /**
+     * Returns the first validation error message.
+     *
+     * @param object object to validate
+     * @return validation message or null if valid
+     */
     private String getFirstValidationError(Object object) {
         Set<ConstraintViolation<Object>> violations = validator.validate(object);
 
@@ -230,6 +287,12 @@ public class AdminServlet extends HttpServlet {
         return violations.iterator().next().getMessage();
     }
 
+    /**
+     * Normalizes currency code.
+     *
+     * @param code raw currency code
+     * @return trimmed uppercase code
+     */
     private String normalizeCode(String code) {
         if (code == null) {
             return null;
@@ -237,6 +300,12 @@ public class AdminServlet extends HttpServlet {
         return code.trim().toUpperCase();
     }
 
+    /**
+     * Normalizes text value.
+     *
+     * @param text raw text
+     * @return trimmed text
+     */
     private String normalizeText(String text) {
         if (text == null) {
             return null;
@@ -244,10 +313,22 @@ public class AdminServlet extends HttpServlet {
         return text.trim();
     }
 
+    /**
+     * Stores success message in session.
+     *
+     * @param req     HTTP request
+     * @param message success message
+     */
     private void setSuccess(HttpServletRequest req, String message) {
         req.getSession().setAttribute("successMessage", message);
     }
 
+    /**
+     * Stores error message in session.
+     *
+     * @param req     HTTP request
+     * @param message error message
+     */
     private void setError(HttpServletRequest req, String message) {
         req.getSession().setAttribute("errorMessage", message);
     }

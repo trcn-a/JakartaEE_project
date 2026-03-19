@@ -100,6 +100,8 @@
       ${r.value}<c:if test="${!status.last}">,</c:if>
       </c:forEach>
     ];
+    labels.reverse();
+    values.reverse();
 
     const ctx = document.getElementById('rateChart').getContext('2d');
 

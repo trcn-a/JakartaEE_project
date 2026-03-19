@@ -5,6 +5,9 @@ import jakarta.validation.Payload;
 
 import java.lang.annotation.*;
 
+/**
+ * Custom validation for Rate object.
+ */
 @Documented
 @Constraint(validatedBy = RateValidator.class)
 @Target(ElementType.TYPE)

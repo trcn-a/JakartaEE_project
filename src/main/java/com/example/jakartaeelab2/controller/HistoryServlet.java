@@ -13,9 +13,25 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
+
+/**
+ * Servlet for displaying exchange rate history.
+ * Handles GET requests, processes filter parameters (currency code and date range),
+ * and forwards data to a JSP view.
+ * </p>
+ */
 @WebServlet("/history")
 public class HistoryServlet extends HttpServlet {
 
+
+    /**
+     * Processes GET requests and prepares data for the history page.
+     *
+     * @param req  HTTP request containing filter parameters
+     * @param resp HTTP response
+     * @throws ServletException if forwarding fails
+     * @throws IOException      if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 

@@ -35,7 +35,7 @@ GET http://localhost:8080/api/rates?code=USD
 
 
 ### Історія курсів валюти за проміжок дат
-GET http://localhost:8080/api/rates?code=USD&from=2026-03-01&to=2026-03-10
+GET http://localhost:8080/api/rates?code=USD&from=2026-03-01&to=2026-03-20
 
 
 ### Пагінація історії курсів певної валюти

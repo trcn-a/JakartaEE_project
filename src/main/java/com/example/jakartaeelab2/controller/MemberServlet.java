@@ -8,10 +8,21 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-// Анотація, яка вказує, за якою адресою буде доступний цей сервлет
+/**
+ * Servlet that displays a member profile page.
+ * Retrieves a member ID from request parameters and generates
+ * an HTML page with member information such as name, role, and group.
+ */
 @WebServlet("/member")
 public class MemberServlet extends HttpServlet {
 
+    /**
+     * Handles GET requests and returns an HTML page with member details.
+     *
+     * @param request  HTTP request containing "id" parameter
+     * @param response HTTP response with generated HTML content
+     * @throws IOException if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 

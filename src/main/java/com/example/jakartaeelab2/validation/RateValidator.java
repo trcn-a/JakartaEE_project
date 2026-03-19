@@ -6,8 +6,20 @@ import jakarta.validation.ConstraintValidatorContext;
 
 import java.time.LocalDate;
 
+/**
+ * Validator for Rate.
+ * Checks that the date is not in the future.
+ */
 public class RateValidator implements ConstraintValidator<ValidRate, Rate> {
 
+    /**
+     * Validates the given {@link Rate} object.
+     *
+     * @param rate    the rate object to validate
+     * @param context validation context
+     * @return  true if the object is valid or
+     * false otherwise
+     */
     @Override
     public boolean isValid(Rate rate, ConstraintValidatorContext context) {
         if (rate == null) {

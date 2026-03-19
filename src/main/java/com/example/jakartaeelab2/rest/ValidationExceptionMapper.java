@@ -12,9 +12,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Exception mapper for handling validation errors.
+ *
+ */
 @Provider
 public class ValidationExceptionMapper implements ExceptionMapper<ConstraintViolationException> {
 
+    /**
+     * Builds a response containing validation errors.
+     *
+     * @param exception validation exception
+     * @return 400 Bad Request with list of field errors
+     */
     @Override
     public Response toResponse(ConstraintViolationException exception) {
         List<Map<String, String>> errors = new ArrayList<>();

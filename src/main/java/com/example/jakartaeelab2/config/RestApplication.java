@@ -6,6 +6,10 @@ import com.example.jakartaeelab2.rest.ValidationExceptionMapper;
 import org.glassfish.jersey.server.ResourceConfig;
 import jakarta.ws.rs.ApplicationPath;
 
+/**
+ * REST application configuration.
+ * Registers resources and sets base API path.
+ */
 @ApplicationPath("/api")
 public class RestApplication extends ResourceConfig {
     public RestApplication() {

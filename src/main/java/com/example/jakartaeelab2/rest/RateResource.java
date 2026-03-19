@@ -13,11 +13,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * REST resource for managing exchange rates.
+ */
 @Path("/rates")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class RateResource {
 
+
+    /**
+     * Returns a list of rates with optional filtering and pagination.
+     *
+     * @param code currency code filter (optional)
+     * @param from start date in format YYYY-MM-DD (optional)
+     * @param to   end date in format YYYY-MM-DD (optional)
+     * @param page page number (>= 0)
+     * @param size page size (> 0)
+     * @return 200 OK with paginated result,
+     *         or 400 if parameters are invalid
+     */
     @GET
     public Response getRates(
             @QueryParam("code") String code,
@@ -60,6 +75,14 @@ public class RateResource {
         return Response.ok(result).build();
     }
 
+    /**
+     * Creates a new exchange rate.
+     *
+     * @param rate rate data
+     * @return 201 Created if successful,
+     *         400 if request is invalid,
+     *         or 404 if currency not found
+     */
     @POST
     public Response create(@Valid Rate rate) {
         if (rate.getCurrency() == null || rate.getCurrency().getCode() == null) {
